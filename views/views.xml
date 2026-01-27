@@ -1,0 +1,73 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_gestor_propuesta_tree">
+            <field name="name">gestor.propuesta.tree</field>
+            <field name="model">gestor.propuesta</field>
+            <field name="arch" type="xml">
+                <tree decoration-info="state == 'votacion'" decoration-success="state == 'aprobado'">
+                    <field name="name"/>
+                    <field name="alumno_id"/>
+                    <field name="votos_count" string="Votos"/>
+                    <field name="state" widget="badge" 
+                           decoration-info="state == 'votacion'" 
+                           decoration-warning="state == 'revision_profesor'" 
+                           decoration-success="state == 'aprobado'"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_gestor_propuesta_form">
+            <field name="name">gestor.propuesta.form</field>
+            <field name="model">gestor.propuesta</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_abrir_votacion" string="Iniciar Votación" 
+                                type="object" invisible="state != 'borrador'" class="oe_highlight"/>
+                        
+                        <button name="action_enviar_a_profesor" string="Enviar a Profesor" 
+                                type="object" invisible="state != 'votacion'" class="oe_highlight"/>
+
+                        <button name="action_aprobar_profesor" string="Validar Propuesta" 
+                                type="object" invisible="state != 'revision_profesor'" 
+                                groups="gestor_eventos.group_profesor" class="btn-primary"/>
+
+                        <button name="action_aprobacion_final" string="Aprobación Final" 
+                                type="object" invisible="state != 'aprobado_profesor'" 
+                                groups="gestor_eventos.group_admin" class="btn-success"/>
+
+                        <field name="state" widget="statusbar" statusbar_visible="borrador,votacion,revision_profesor,aprobado"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Ej. Excursión al museo"/></h1>
+                        </div>
+                        <group>
+                            <group string="Información Base">
+                                <field name="alumno_id" readonly="1"/>
+                                <field name="survey_id" options="{'no_create': True}"/>
+                            </group>
+                            <group string="Validación">
+                                <field name="asistencia_minima"/>
+                                <field name="votos_count" readonly="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_gestor_propuesta">
+            <field name="name">Propuestas de Eventos</field>
+            <field name="res_model">gestor.propuesta</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem name="Gestión Eventos" id="menu_gestor_eventos_root" sequence="10"/>
+        <menuitem name="Propuestas" id="menu_propuestas_main" parent="menu_gestor_eventos_root" action="action_gestor_propuesta" sequence="10"/>
+    </data>
+</odoo>

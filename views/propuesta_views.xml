@@ -1,0 +1,36 @@
+<odoo>
+    <record id="view_propuesta_form" model="ir.ui.view">
+        <field name="name">gestor.propuesta.form</field>
+        <field name="model">gestor.propuesta</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_enviar_a_profesor" string="Enviar a Profesor" type="object" states="votacion" class="oe_highlight"/>
+                    <button name="action_aprobar_profesor" string="Aprobar" type="object" states="revision_profesor" groups="gestor_eventos.group_profesor"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="alumno_id"/>
+                        <field name="survey_id"/>
+                        <field name="votos_count"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_propuestas" model="ir.actions.act_window">
+        <field name="name">Propuestas de Eventos</field>
+        <field name="res_model">gestor.propuesta</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_eventos_root" name="Gestión Eventos"/>
+    <menuitem id="menu_propuestas" name="Propuestas" parent="menu_eventos_root" action="action_propuestas"/>
+</odoo>
