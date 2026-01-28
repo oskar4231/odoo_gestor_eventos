@@ -1,22 +1,23 @@
 <odoo>
-    <record id="category_gestor_eventos" model="ir.module.category">
-        <field name="name">Gestión de Eventos</field>
-    </record>
+    <data noupdate="0">
+        
+        <!-- Grupo: Alumno -->
+        <record id="group_alumno" model="res.groups">
+            <field name="name">Gestor Eventos - Alumno</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
 
-    <record id="group_evento_alumno" model="res.groups">
-        <field name="name">Alumno</field>
-        <field name="category_id" ref="gestor_eventos.category_eventos"/>
-    </record>
+        <!-- Grupo: Profesor -->
+        <record id="group_profesor" model="res.groups">
+            <field name="name">Gestor Eventos - Profesor</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
 
-    <record id="group_evento_profesor" model="res.groups">
-        <field name="name">Profesor</field>
-        <field name="category_id" ref="category_gestor_eventos"/>
-        <field name="implied_ids" eval="[(4, ref('group_evento_alumno'))]"/>
-    </record>
+        <!-- Grupo: Administración -->
+        <record id="group_administracion" model="res.groups">
+            <field name="name">Gestor Eventos - Administración</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
 
-    <record id="group_evento_admin" model="res.groups">
-        <field name="name">Administración</field>
-        <field name="category_id" ref="category_gestor_eventos"/>
-        <field name="implied_ids" eval="[(4, ref('group_evento_profesor'))]"/>
-    </record>
+    </data>
 </odoo>

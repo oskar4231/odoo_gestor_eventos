@@ -5,8 +5,20 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_enviar_a_profesor" string="Enviar a Profesor" type="object" states="votacion" class="oe_highlight"/>
-                    <button name="action_aprobar_profesor" string="Aprobar" type="object" states="revision_profesor" groups="gestor_eventos.group_profesor"/>
+                    <!-- CAMBIO: states="votacion" → invisible="state != 'votacion'" -->
+                    <button name="action_enviar_a_profesor" 
+                            string="Enviar a Profesor" 
+                            type="object" 
+                            invisible="state != 'votacion'" 
+                            class="oe_highlight"/>
+                    
+                    <!-- CAMBIO: states="revision_profesor" → invisible="state != 'revision_profesor'" -->
+                    <button name="action_aprobar_profesor" 
+                            string="Aprobar" 
+                            type="object" 
+                            invisible="state != 'revision_profesor'" 
+                            groups="gestor_eventos.group_profesor"/>
+                    
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -17,10 +29,12 @@
                         <field name="votos_count"/>
                     </group>
                 </sheet>
-                <div class="oe_chatter">
+                
+                <!-- CAMBIO: <div class="oe_chatter"> → <chatter> -->
+                <chatter>
                     <field name="message_follower_ids"/>
                     <field name="message_ids"/>
-                </div>
+                </chatter>
             </form>
         </field>
     </record>
