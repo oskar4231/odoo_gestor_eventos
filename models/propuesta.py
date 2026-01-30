@@ -10,6 +10,7 @@ class GestorPropuesta(models.Model):
     survey_id = fields.Many2one('survey.survey', string='Encuesta de Asistencia', required=True)
     asistencia_minima = fields.Integer(string='Mínimo Requerido', default=10)
     votos_count = fields.Integer(string='Votos Recibidos', compute='_compute_votos', store=True)
+    survey_url = fields.Char(string='Enlace para Votar', compute='_compute_survey_url')
 
     state = fields.Selection([
         ('borrador', 'Borrador'),
@@ -32,6 +33,15 @@ class GestorPropuesta(models.Model):
             else:
                 record.votos_count = 0
 
+    @api.depends('survey_id')
+    def _compute_survey_url(self):
+        for record in self:
+            if record.survey_id:
+                # Odoo 17 usa 'get_start_url' para obtener el link público
+                record.survey_url = record.survey_id.get_start_url()
+            else:
+                record.survey_url = False
+
     # --- MÉTODOS DE ACCIÓN (BOTONES) ---
 
     def action_abrir_votacion(self):
@@ -53,3 +63,8 @@ class GestorPropuesta(models.Model):
     def action_aprobacion_final(self):
         """La administración aprueba definitivamente"""
         self.write({'state': 'aprobado'})
+
+    def action_test_encuesta(self):
+        """Botón para que el alumno pruebe su propia encuesta"""
+        self.ensure_one()
+        return self.survey_id.action_test_survey()

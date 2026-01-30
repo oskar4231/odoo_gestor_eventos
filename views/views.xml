@@ -39,17 +39,34 @@
                         <field name="state" widget="statusbar" statusbar_visible="borrador,votacion,revision_profesor,aprobado"/>
                     </header>
                     <sheet>
-                        <div class="oe_title">
-                            <h1><field name="name" placeholder="Ej. Excursión al museo"/></h1>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_test_encuesta" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="not survey_id">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_text">Probar</span>
+                                    <span class="o_stat_text">Encuesta</span>
+                                </div>
+                            </button>
                         </div>
+
+                        <div class="oe_title">
+                            <label for="name" string="Nombre del Evento"/>
+                            <h1><field name="name" placeholder="Ej: Torneo de Fútbol"/></h1>
+                        </div>
+
                         <group>
-                            <group string="Información Base">
+                            <group string="Información del Proponente">
                                 <field name="alumno_id" readonly="1"/>
-                                <field name="survey_id" options="{'no_create': True}"/>
+                                <field name="survey_id" title="Selecciona la encuesta que has creado para este evento"/>
                             </group>
-                            <group string="Validación">
+                            <group string="Estado de la Votación">
                                 <field name="asistencia_minima"/>
-                                <field name="votos_count" readonly="1"/>
+                                <field name="votos_count" decoration-bf="1" decoration-success="votos_count >= asistencia_minima"/>
+                                
+                                <field name="survey_url" 
+                                    widget="url" 
+                                    text="¡CLIC AQUÍ PARA VOTAR!" 
+                                    invisible="not survey_url" 
+                                    class="btn btn-primary text-white w-100 py-2"/>
                             </group>
                         </group>
                     </sheet>
