@@ -1,4 +1,5 @@
 from odoo import models, fields, api, exceptions
+from datetime import timedelta
 
 class GestorPropuesta(models.Model):
     _name = 'gestor.propuesta'
@@ -77,6 +78,29 @@ class GestorPropuesta(models.Model):
             vals['survey_id'] = survey.id
             
         return super(GestorPropuesta, self).create(vals_list)
+
+    def action_aprobacion_final(self):
+        """Aprobar propuesta y crear Evento + Calendario"""
+        for record in self:
+            # 1. Crear el Evento en nuestro modelo logístico
+            nuevo_evento = self.env['gestor.evento'].sudo().create({
+                'name': record.name,
+                'propuesta_id': record.id,
+                'alumno_id': record.alumno_id.id,
+                'fecha_inicio': fields.Datetime.now(),
+            })
+
+            # 2. Crear la cita en el Calendario oficial de Odoo
+            self.env['calendar.event'].sudo().create({
+                'name': f"[EVENTO] {record.name}",
+                'start': fields.Datetime.now(),
+                'stop': fields.Datetime.now() + timedelta(hours=2),
+                'description': f"Evento aprobado de {record.alumno_id.name}",
+            })
+
+            # 3. Cambiar el estado de la propuesta
+            record.write({'state': 'aprobado'})
+        return True
 
     def action_abrir_votacion(self):
         self.write({'state': 'votacion'})

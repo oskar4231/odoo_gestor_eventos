@@ -30,11 +30,11 @@
 
                         <button name="action_aprobar_profesor" string="Validar Propuesta" 
                                 type="object" invisible="state != 'revision_profesor'" 
-                                groups="gestor_eventos.group_profesor" class="btn-primary"/>
+                                groups="gestor_eventos.group_profesor,gestor_eventos.group_admin" class="btn-primary"/>
 
                         <button name="action_aprobacion_final" string="Aprobación Final" 
                                 type="object" invisible="state != 'aprobado_profesor'" 
-                                groups="gestor_eventos.group_admin" class="btn-success"/>
+                                groups="gestor_eventos.group_profesor,gestor_eventos.group_admin" class="btn-success"/>
 
                         <field name="state" widget="statusbar" statusbar_visible="borrador,votacion,revision_profesor,aprobado"/>
                     </header>

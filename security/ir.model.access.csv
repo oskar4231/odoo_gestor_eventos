@@ -1,2 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_gestor_propuesta,access_gestor_propuesta,model_gestor_propuesta,gestor_eventos.group_alumno,1,1,1,1
+access_gestor_propuesta_alumno,gestor.propuesta.alumno,model_gestor_propuesta,gestor_eventos.group_alumno,1,1,1,0
+access_gestor_propuesta_profesor,gestor.propuesta.profesor,model_gestor_propuesta,gestor_eventos.group_profesor,1,1,1,1
+access_gestor_propuesta_admin,gestor.propuesta.admin,model_gestor_propuesta,gestor_eventos.group_admin,1,1,1,1
+access_gestor_evento,gestor.evento,model_gestor_evento,base.group_user,1,1,1,1

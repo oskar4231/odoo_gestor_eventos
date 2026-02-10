@@ -30,7 +30,8 @@ Long description of module's purpose
         'security/ir.model.access.csv',
         'views/views.xml',
         'views/templates.xml',
-        'views/propuesta_views.xml'
+        'views/propuesta_views.xml',
+        'views/evento_views.xml'
     ],
     # only loaded in demonstration mode
     'demo': [

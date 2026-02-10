@@ -1,0 +1,23 @@
+<odoo>
+    <record id="view_evento_tree" model="ir.ui.view">
+        <field name="name">gestor.evento.tree</field>
+        <field name="model">gestor.evento</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="state == 'programado'">
+                <field name="name"/>
+                <field name="fecha_inicio"/>
+                <field name="lugar"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_gestor_evento" model="ir.actions.act_window">
+        <field name="name">Eventos Confirmados</field>
+        <field name="res_model">gestor.evento</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem name="Calendario de Eventos" id="menu_eventos_confirmados" 
+              parent="menu_gestor_eventos_root" action="action_gestor_evento" sequence="20"/>
+</odoo>
